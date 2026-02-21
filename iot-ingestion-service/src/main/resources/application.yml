@@ -1,0 +1,11 @@
+spring:
+  cloud:
+    stream:
+      bindings:
+        ingest-out-0:
+          destination: iot-raw-data
+      kafka:
+        binder:
+          brokers: localhost:9092
+server:
+  port: 8081

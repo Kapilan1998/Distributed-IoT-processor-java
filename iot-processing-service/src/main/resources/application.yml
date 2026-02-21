@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    stream:
+      bindings:
+        processTelemetry-in-0:
+          destination: iot-raw-data
+        processTelemetry-out-0:
+          destination: iot-alerts
+      kafka:
+        streams:
+          binder:
+            brokers: localhost:9092
+            configuration:
+              default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+              default.value.serde: org.springframework.kafka.support.serializer.JsonSerde
+              spring.json.trusted.packages: com.iot.common.model
